@@ -1,6 +1,80 @@
-# 摸鱼阅读 MoyuReader
+# MoyuReader · 摸鱼阅读
+
+**A discreet EPUB reader for macOS.** A single-file Objective-C + AppKit / WebKit implementation with **zero third-party dependencies** — the window can blend into your desktop and hide with one hotkey, made for quiet reading at work.
+
+> **Format support: EPUB only.** TXT, PDF, MOBI and other formats are not supported.
+
+![icon](docs/icon.png)
+
+## Features
+
+- **EPUB reading** — parses the EPUB container, renders chapter by chapter, with table-of-contents navigation and remembered reading progress
+- **Stealth mode** — translucent / low-profile window, auto-dim when the mouse leaves, a boss key to hide it instantly
+- **Global hotkey** — `⌃⌥R` shows / hides the reader window
+- **Library** — imported books are kept locally for quick resume
+- **Full-text search** — search keywords within the current book and jump to the chapter
+- **Native & lightweight** — no Electron / Qt, fast startup and low footprint; runs on Intel and Apple Silicon
+
+## Requirements
+
+- macOS 13.0+
+- Xcode Command Line Tools (`xcrun clang`)
+
+## Build
+
+Local architecture:
+
+```bash
+./build.sh
+```
+
+Universal binary (arm64 + x86_64, for distribution):
+
+```bash
+./scripts/build-universal.sh
+```
+
+The build produces `摸鱼阅读.app` in the current directory, ad-hoc signed.
+
+## Install / Run
+
+Drag `摸鱼阅读.app` into `/Applications` or `~/Applications` — or download the ready-made app from the [v1.2.1 Release](https://github.com/Vianccc/MoyuReader/releases/tag/v1.2.1). If Gatekeeper blocks the first launch:
+
+```bash
+xattr -dr com.apple.quarantine /path/to/摸鱼阅读.app
+```
+
+or right-click → Open.
+
+## Known limitations
+
+- Library is capped at 30 books (stored in NSUserDefaults)
+- Search returns the first hit per chapter only, capped at 400 results; TXT encoding is handled as UTF-8
+- The window stays visible during screen sharing / recording (no `NSWindowSharingNone`)
+- Switching away with `⌘Tab` does not auto-hide the window (only mouse-leave triggers the fade)
+
+## Project layout
+
+```
+Sources/MoyuReader.m        the whole implementation (single file)
+build.sh                    local build
+scripts/build-universal.sh  universal binary build
+Info.plist                  bundle metadata
+AppIcon.icns                app icon
+docs/icon.png               icon source image
+```
+
+## License
+
+MIT — see [LICENSE](LICENSE).
+
+---
+
+## 中文介绍
 
 一个 macOS 上的「摸鱼」EPUB 阅读器。单文件 Objective-C + AppKit / WebKit 实现，**零第三方依赖**，窗口可伪装、可一键隐藏，适合在办公场景下低调阅读。
+
+> **格式支持：仅支持 EPUB 电子书。** TXT、PDF、MOBI 等其他格式均不支持。
 
 ![icon](docs/icon.png)
 
@@ -32,7 +106,7 @@
 ./scripts/build-universal.sh
 ```
 
-产物为当前目录下的 `摸鱼阅读.app`，已 ad-hoc 签名。
+产物为当前目录下的 `摸鱼阅读.app`，已 ad-hoc 签名。也可直接到 [v1.2.1 Release](https://github.com/Vianccc/MoyuReader/releases/tag/v1.2.1) 下载打包好的应用。
 
 ## 安装 / 运行
 
@@ -64,4 +138,4 @@ docs/icon.png          图标源图
 
 ## License
 
-MIT
+MIT，见 [LICENSE](LICENSE)。
