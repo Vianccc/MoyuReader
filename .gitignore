@@ -1,0 +1,26 @@
+# 构建产物
+*.app/
+build/
+dist/
+*.o
+*.dSYM/
+
+# 图标中间产物
+AppIcon.iconset/
+
+# 系统 / 编辑器
+.DS_Store
+*.swp
+.vscode/
+.idea/
+
+# 旧版实现（不入库）
+_legacy_swift/
+
+
+
+
+
+
+
+
